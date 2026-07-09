@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DROP THE BAG — отчёт за июнь 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8fc;
+    --lavender:#ded4ef;
+    --lavender-soft:#eee8f8;
+    --ink:#17151f;
+    --navy:#211f2c;
+    --navy-soft:#2c293a;
+    --purple:#7a6bc7;
+    --purple-deep:#5b4da6;
+    --red:#b8203c;
+    --green:#3f8f5f;
+    --green-bg:#e7f3ec;
+    --red-bg:#fbe9ec;
+    --muted:#6b6478;
+    --line:#e4defe;
+    --line-soft:#e9e4f5;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--purple);
+    font-weight:500;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  p{ line-height:1.65; margin:0; }
+  .wrap{ max-width:1000px; margin:0 auto; padding:0 40px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, #3a3550 0%, transparent 60%),
+      var(--navy);
+    color:#f4f2fa;
+    padding:56px 0 44px;
+  }
+  .hero .wordmark{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:44px;
+  }
+  .wordmark .brand{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:.02em;
+    color:#fff;
+  }
+  .wordmark .brand span{ color:var(--red); }
+  .wordmark .period{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:#a89fc4;
+    letter-spacing:.06em;
+  }
+  .hero h1{
+    font-size:52px;
+    font-weight:700;
+    line-height:1.03;
+    color:#fff;
+  }
+  .hero .sub{
+    margin-top:14px;
+    font-size:17px;
+    color:#b6adcf;
+    max-width:520px;
+  }
+  .hero-stats{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:#413c54;
+    border:1px solid #413c54;
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .hero-stats .cell{
+    background:var(--navy);
+    padding:20px 22px;
+  }
+  .hero-stats .cell .n{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:30px;
+    font-weight:700;
+    color:#fff;
+  }
+  .hero-stats .cell .l{
+    margin-top:4px;
+    font-size:12.5px;
+    color:#a89fc4;
+  }
+
+  /* signature: month bar chart */
+  .chart{
+    margin-top:40px;
+    background:var(--navy-soft);
+    border:1px solid #413c54;
+    border-radius:14px;
+    padding:22px 24px 16px;
+  }
+  .chart .chart-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:16px;
+  }
+  .chart .chart-title{ font-size:13px; color:#cfc7e5; font-weight:600; }
+  .chart .chart-title b{ color:#fff; }
+  .bars{
+    display:flex; align-items:flex-end; gap:14px; height:120px;
+  }
+  .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;}
+  .bar{
+    width:100%;
+    max-width:46px;
+    border-radius:5px 5px 2px 2px;
+    background:linear-gradient(180deg,#9d8fe0,#7a6bc7);
+  }
+  .bar.current{ background:linear-gradient(180deg,#e2568a,var(--red)); }
+  .bar-col .m{ margin-top:8px; font-size:11px; color:#a89fc4; font-family:'IBM Plex Mono',monospace;}
+  .bar-col .v{ font-size:10.5px; color:#75708c; margin-top:2px;}
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:52px 0; border-bottom:1px solid var(--line-soft); }
+  section.tight{ padding:40px 0; }
+  .sec-head{ margin-bottom:22px; max-width:640px; }
+  .sec-head h2{ font-size:27px; margin-top:6px; }
+  .lede{
+    font-size:16px;
+    color:#3c3849;
+    max-width:720px;
+  }
+
+  /* narrative card */
+  .story{
+    background:var(--lavender-soft);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 28px;
+    font-size:15.5px;
+    color:#2e2a3a;
+  }
+
+  /* tables */
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  .tbl-wrap{ overflow-x:auto; border-radius:12px; border:1px solid var(--line); }
+  th{
+    background:var(--purple-deep);
+    color:#fff;
+    text-align:left;
+    font-weight:600;
+    font-size:12px;
+    padding:11px 14px;
+    white-space:nowrap;
+  }
+  td{
+    padding:10px 14px;
+    border-top:1px solid var(--line-soft);
+    white-space:nowrap;
+    color:#2c2836;
+  }
+  tr:nth-child(even) td{ background:#faf8ff; }
+  tr.total td{
+    background:var(--lavender);
+    font-weight:700;
+    color:var(--ink);
+    border-top:2px solid var(--purple);
+  }
+  tr.current-row td{ background:#f3eeff; font-weight:600; }
+  .num{ font-variant-numeric:tabular-nums; }
+
+  /* comparison grid */
+  .compare-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px;
+  }
+  .cmp-card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 18px 16px;
+    background:var(--card);
+  }
+  .cmp-card .label{ font-size:12.5px; color:var(--muted); font-weight:500;}
+  .cmp-card .val{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px;
+    font-weight:700;
+    margin-top:6px;
+    color:var(--ink);
+  }
+  .cmp-card .from{ font-size:12px; color:#a49bc0; margin-top:2px;}
+  .delta{
+    display:inline-flex; align-items:center; gap:4px;
+    margin-top:10px;
+    font-size:12px; font-weight:600;
+    padding:3px 9px; border-radius:20px;
+  }
+  .delta.up{ background:var(--green-bg); color:var(--green); }
+  .delta.down{ background:var(--red-bg); color:var(--red); }
+  .delta.neutral{ background:var(--lavender-soft); color:var(--purple-deep); }
+
+  /* best campaigns */
+  .camp-list{ display:flex; flex-direction:column; gap:10px; }
+  .camp{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:10px 24px;
+    align-items:center;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 20px;
+    background:var(--card);
+  }
+  .camp .name{ font-weight:600; font-size:15px; }
+  .camp .date{ font-size:12px; color:var(--muted); margin-top:2px; font-family:'IBM Plex Mono',monospace;}
+  .camp .metrics{ display:flex; gap:22px; }
+  .camp .metrics .m{ text-align:right; }
+  .camp .metrics .m .mv{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; }
+  .camp .metrics .m .ml{ font-size:11px; color:var(--muted); }
+  .camp .tag{
+    justify-self:start;
+    font-size:11px; font-weight:600;
+    color:var(--purple-deep);
+    background:var(--lavender-soft);
+    padding:3px 10px; border-radius:20px;
+    margin-top:6px;
+  }
+
+  /* placeholder sms */
+  .placeholder{
+    border:1.5px dashed #c6b9ec;
+    border-radius:16px;
+    padding:34px 30px;
+    text-align:center;
+    background:repeating-linear-gradient(135deg, #f7f4fc, #f7f4fc 10px, #f1ecfa 10px, #f1ecfa 20px);
+  }
+  .placeholder .icon{
+    width:44px; height:44px; margin:0 auto 14px;
+    border-radius:50%;
+    background:var(--lavender);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .placeholder h3{ font-size:18px; }
+  .placeholder p{ margin-top:8px; color:var(--muted); font-size:14px; max-width:420px; margin-left:auto; margin-right:auto;}
+
+  /* sms */
+  .sms-stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:14px;
+    margin-bottom:28px;
+  }
+  .sms-stats .cell{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 18px 16px;
+    background:var(--card);
+  }
+  .sms-stats .cell .n{ font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; }
+  .sms-stats .cell .l{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+  .sms-note{
+    font-size:13px; color:var(--muted); margin-top:2px;
+  }
+  .src-card{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px 26px 20px;
+    background:var(--card);
+  }
+  .src-card .src-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:20px;
+  }
+  .src-card .src-head h3{ font-size:16px; }
+  .src-card .src-head .date{ font-size:12px; color:var(--muted); font-family:'IBM Plex Mono',monospace; }
+  .src-row{ margin-bottom:16px; }
+  .src-row:last-child{ margin-bottom:0; }
+  .src-top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
+  .src-top .name{ font-size:13.5px; color:#2c2836; }
+  .src-top .name.hl{ font-weight:700; color:var(--ink); }
+  .src-top .vals{ display:flex; gap:10px; align-items:baseline; }
+  .src-top .count{ font-size:11.5px; color:#a49bc0; }
+  .src-top .pct{ font-size:14px; font-weight:700; font-family:'Space Grotesk',sans-serif; }
+  .src-track{ height:8px; border-radius:5px; background:#eee9f7; overflow:hidden; }
+  .src-fill{ height:100%; border-radius:5px; }
+  .callout{
+    display:flex; gap:12px;
+    background:var(--lavender-soft);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-top:22px;
+    font-size:13.5px;
+    color:#3c3849;
+  }
+  .callout b{ color:var(--ink); }
+
+  /* findings */
+  .find-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+  }
+  .find{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 20px 18px;
+    background:var(--card);
+  }
+  .find .tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--purple);
+    padding:3px 9px;
+    border-radius:5px;
+    margin-bottom:10px;
+  }
+  .find.pos .tag{ background:var(--green); }
+  .find.warn .tag{ background:var(--red); }
+  .find p{ font-size:14.5px; color:#2e2a3a; }
+  .find p b{ color:var(--ink); }
+
+  /* insights callouts */
+  .insight{
+    display:flex; gap:14px;
+    border-left:3px solid var(--purple);
+    padding:4px 0 4px 18px;
+    margin-bottom:20px;
+  }
+  .insight:last-child{ margin-bottom:0; }
+  .insight p{ font-size:14.5px; color:#2e2a3a; }
+  .insight p b{ color:var(--ink); }
+
+  /* recommendations */
+  .rec-list{ display:flex; flex-direction:column; gap:0; }
+  .rec{
+    display:flex; gap:16px; align-items:flex-start;
+    padding:16px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .rec:first-child{ border-top:none; }
+  .rec .chk{
+    width:22px; height:22px; border-radius:6px;
+    border:1.5px solid var(--purple);
+    flex-shrink:0; margin-top:2px;
+  }
+  .rec .rec-title{ font-weight:600; font-size:15px; }
+  .rec .rec-desc{ font-size:14px; color:var(--muted); margin-top:3px; }
+
+  /* footer */
+  footer{
+    background:var(--navy);
+    color:#9d93bd;
+    padding:34px 0;
+    text-align:center;
+    font-size:12.5px;
+  }
+  footer .brand{ color:#fff; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px; margin-bottom:6px;}
+  footer .brand span{ color:var(--red); }
+
+  .print-btn{
+    position:fixed; top:18px; right:18px;
+    background:var(--purple);
+    color:#fff; border:none;
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13px;
+    padding:10px 16px; border-radius:30px;
+    cursor:pointer; box-shadow:0 6px 18px rgba(90,70,160,.35);
+    z-index:10;
+  }
+  .print-btn:hover{ background:var(--purple-deep); }
+
+  @media print{
+    .print-btn{ display:none; }
+    section{ break-inside:avoid; }
+  }
+  @media (max-width:680px){
+    .wrap{ padding:0 20px; }
+    .hero h1{ font-size:36px; }
+    .hero-stats{ grid-template-columns:1fr; }
+    .camp{ grid-template-columns:1fr; }
+    .camp .metrics{ gap:14px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Сохранить как PDF</button>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="wordmark">
+      <div class="brand">DROP THE <span>BAG</span></div>
+      <div class="period">EMAIL-РАССЫЛКА · 16.06–06.07.2026</div>
+    </div>
+    <h1>Отчёт за июнь</h1>
+    <p class="sub">Июнь — первый месяц, когда рассылка принесла измеримые заказы. Ниже — динамика, эффективность кампаний и план на июль.</p>
+
+    <div class="hero-stats">
+      <div class="cell">
+        <div class="n">22 667</div>
+        <div class="l">писем отправлено</div>
+      </div>
+      <div class="cell">
+        <div class="n">7</div>
+        <div class="l">заказов с рассылок</div>
+      </div>
+      <div class="cell">
+        <div class="n">99,7%</div>
+        <div class="l">доставляемость</div>
+      </div>
+    </div>
+
+    <div class="chart">
+      <div class="chart-head">
+        <div class="chart-title">Отправлено писем · январь – июнь <b>2026</b></div>
+      </div>
+      <div class="bars">
+        <div class="bar-col"><div class="bar" style="height:81%"></div><div class="m">янв</div><div class="v">19 298</div></div>
+        <div class="bar-col"><div class="bar" style="height:28%"></div><div class="m">фев</div><div class="v">6 570</div></div>
+        <div class="bar-col"><div class="bar" style="height:29%"></div><div class="m">мар</div><div class="v">6 896</div></div>
+        <div class="bar-col"><div class="bar" style="height:33%"></div><div class="m">апр</div><div class="v">7 794</div></div>
+        <div class="bar-col"><div class="bar" style="height:72%"></div><div class="m">май</div><div class="v">17 117</div></div>
+        <div class="bar-col"><div class="bar current" style="height:96%"></div><div class="m">июн</div><div class="v">22 667</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ЧТО СДЕЛАНО -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Обзор месяца</div>
+      <h2>Что было сделано</h2>
+    </div>
+    <div class="story">
+      <p>Июнь стал месяцем проверки гипотез, заложенных в мае. Отправили <b>6 кампаний</b> по объединённой базе — общий объём вырос до <b>22 667 писем</b> (+32% к маю). Ключевое изменение месяца: впервые заказы на сайте удалось напрямую привязать к email-рассылкам — <b>7 заказов</b> против нуля в предыдущих месяцах. Лучше всего сработали кампании с чётким промо-офером и дедлайном: «Неделя скидок» принесла 5 заказов, повторный запуск сумки «MUSE» ZEBRA — ещё 2. При этом открываемость и CTR немного просели относительно мая — рассылки июня шли по всей базе целиком, без раздельного таргетинга на активный и неактивный сегменты, как это было в мае.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ДИНАМИКА ПО МЕСЯЦАМ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Динамика</div>
+      <h2>Данные по рассылкам, январь – июнь 2026</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Месяц</th>
+            <th>Отправлено писем</th>
+            <th>Открываемость</th>
+            <th>CTR</th>
+            <th>Уникальные клики</th>
+            <th>Заказы</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Январь</td><td class="num">19 298</td><td class="num">11%</td><td class="num">2,6%</td><td class="num">404</td><td class="num">0</td></tr>
+          <tr><td>Февраль</td><td class="num">6 570</td><td class="num">15%</td><td class="num">3,6%</td><td class="num">191</td><td class="num">0</td></tr>
+          <tr><td>Март</td><td class="num">6 896</td><td class="num">16%</td><td class="num">2,3%</td><td class="num">140</td><td class="num">3</td></tr>
+          <tr><td>Апрель</td><td class="num">7 794</td><td class="num">17%</td><td class="num">8,3%</td><td class="num">478</td><td class="num">0</td></tr>
+          <tr><td>Май</td><td class="num">17 117</td><td class="num">15%</td><td class="num">2,34%</td><td class="num">424</td><td class="num">0</td></tr>
+          <tr class="current-row"><td>Июнь</td><td class="num">22 667</td><td class="num">12,1%</td><td class="num">1,82%</td><td class="num">335</td><td class="num">7</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ИЮНЬ VS МАЙ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Период к периоду</div>
+      <h2>Июнь против мая</h2>
+      <p class="lede" style="margin-top:8px;">Объём рассылок вырос на треть, доставляемость и уровень отписок улучшились.</p>
+    </div>
+    <div class="compare-grid">
+      <div class="cmp-card">
+        <div class="label">Отправлено писем</div>
+        <div class="val">22 667</div>
+        <div class="from">май: 17 117</div>
+        <div class="delta up">▲ +32%</div>
+      </div>
+      <div class="cmp-card">
+        <div class="label">Открываемость</div>
+        <div class="val">12,1%</div>
+        <div class="from">май: 15%</div>
+        <div class="delta down">▼ −2,9 п.п.</div>
+      </div>
+      <div class="cmp-card">
+        <div class="label">CTR</div>
+        <div class="val">1,82%</div>
+        <div class="from">май: 2,34%</div>
+        <div class="delta down">▼ −0,52 п.п.</div>
+      </div>
+      <div class="cmp-card">
+        <div class="label">Доставляемость</div>
+        <div class="val">99,7%</div>
+        <div class="from">май: 99,5%</div>
+        <div class="delta up">▲ +0,2 п.п.</div>
+      </div>
+      <div class="cmp-card">
+        <div class="label">Отписки</div>
+        <div class="val">0,46%</div>
+        <div class="from">май: 0,98%</div>
+        <div class="delta up">▲ вдвое ниже</div>
+      </div>
+      <div class="cmp-card">
+        <div class="label">Заказы с рассылок</div>
+        <div class="val">7</div>
+        <div class="from">май: 0</div>
+        <div class="delta up">▲ первая атрибуция</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЭФФЕКТИВНОСТЬ РАССЫЛОК -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">По кампаниям</div>
+      <h2>Эффективность рассылок в июне</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Рассылка</th>
+            <th>Сегмент</th>
+            <th>Дата</th>
+            <th>OR %</th>
+            <th>CTR %</th>
+            <th>Отправлено</th>
+            <th>Доставлено %</th>
+            <th>Уник. открытия</th>
+            <th>Уник. клики</th>
+            <th>CTOR %</th>
+            <th>Отписки</th>
+            <th>Заказы</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Самые эффектные клатчи этого лета</td>
+            <td>объединённая</td>
+            <td class="num">16.06</td>
+            <td class="num">13,37</td>
+            <td class="num">2,36</td>
+            <td class="num">3 803</td>
+            <td class="num">99,3</td>
+            <td class="num">505</td>
+            <td class="num">71</td>
+            <td class="num">12,37</td>
+            <td class="num">7</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Любимая модель сумки в новом летнем цвете (1)</td>
+            <td>объединённая</td>
+            <td class="num">23.06</td>
+            <td class="num">13,14</td>
+            <td class="num">1,30</td>
+            <td class="num">3 790</td>
+            <td class="num">99,8</td>
+            <td class="num">497</td>
+            <td class="num">43</td>
+            <td class="num">7,78</td>
+            <td class="num">6</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Любимая модель сумки в новом летнем цвете (2)</td>
+            <td>объединённая</td>
+            <td class="num">23.06</td>
+            <td class="num">10,92</td>
+            <td class="num">0,82</td>
+            <td class="num">3 790</td>
+            <td class="num">99,5</td>
+            <td class="num">412</td>
+            <td class="num">27</td>
+            <td class="num">5,83</td>
+            <td class="num">8</td>
+            <td class="num">0</td>
+          </tr>
+          <tr>
+            <td>Культовая сумка «MUSE» ZEBRA снова в наличии</td>
+            <td>объединённая</td>
+            <td class="num">27.06</td>
+            <td class="num">12,65</td>
+            <td class="num">1,17</td>
+            <td class="num">3 763</td>
+            <td class="num">100,0</td>
+            <td class="num">476</td>
+            <td class="num">36</td>
+            <td class="num">6,63</td>
+            <td class="num">7</td>
+            <td class="num">2</td>
+          </tr>
+          <tr>
+            <td>Неделя скидок уже началась</td>
+            <td>объединённая</td>
+            <td class="num">30.06</td>
+            <td class="num">11,31</td>
+            <td class="num">2,66</td>
+            <td class="num">3 758</td>
+            <td class="num">100,0</td>
+            <td class="num">425</td>
+            <td class="num">77</td>
+            <td class="num">15,98</td>
+            <td class="num">1</td>
+            <td class="num">5</td>
+          </tr>
+          <tr>
+            <td>Последний день распродажи</td>
+            <td>объединённая</td>
+            <td class="num">06.07</td>
+            <td class="num">10,97</td>
+            <td class="num">2,61</td>
+            <td class="num">3 763</td>
+            <td class="num">99,8</td>
+            <td class="num">412</td>
+            <td class="num">81</td>
+            <td class="num">17,46</td>
+            <td class="num">1</td>
+            <td class="num">0</td>
+          </tr>
+          <tr class="total">
+            <td>Итого</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="num">12,1</td>
+            <td class="num">1,82</td>
+            <td class="num">22 667</td>
+            <td class="num">99,7</td>
+            <td class="num">2 727</td>
+            <td class="num">335</td>
+            <td class="num">11,01</td>
+            <td class="num">30</td>
+            <td class="num">7</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px; font-size:13px; color:var(--muted);">Ссылка на отчётную таблицу: <a href="https://docs.google.com/spreadsheets/d/16YbUfsVb521PPmSXzzYfKwAtvvx6SKnxh9Dk7xLpSAw/edit?gid=1722177091#gid=1722177091" style="color:var(--purple-deep);">Drop The Bag — отчёт email, вкладка «Июнь»</a></p>
+  </div>
+</section>
+
+<!-- ЛУЧШИЕ КАМПАНИИ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Топ месяца</div>
+      <h2>Лучшие кампании</h2>
+    </div>
+    <div class="camp-list">
+      <div class="camp">
+        <div>
+          <div class="name">Неделя скидок уже началась</div>
+          <div class="date">30.06.2026</div>
+          <div class="tag">5 заказов · лучший CTOR</div>
+        </div>
+        <div class="metrics">
+          <div class="m"><div class="mv">11,31%</div><div class="ml">OR</div></div>
+          <div class="m"><div class="mv">2,66%</div><div class="ml">CTR</div></div>
+          <div class="m"><div class="mv">15,98%</div><div class="ml">CTOR</div></div>
+        </div>
+      </div>
+      <div class="camp">
+        <div>
+          <div class="name">Культовая сумка «MUSE» ZEBRA снова в наличии</div>
+          <div class="date">27.06.2026</div>
+          <div class="tag">2 заказа · рестоки конвертят</div>
+        </div>
+        <div class="metrics">
+          <div class="m"><div class="mv">12,65%</div><div class="ml">OR</div></div>
+          <div class="m"><div class="mv">1,17%</div><div class="ml">CTR</div></div>
+          <div class="m"><div class="mv">6,63%</div><div class="ml">CTOR</div></div>
+        </div>
+      </div>
+      <div class="camp">
+        <div>
+          <div class="name">Самые эффектные клатчи этого лета</div>
+          <div class="date">16.06.2026</div>
+          <div class="tag">лучшая открываемость</div>
+        </div>
+        <div class="metrics">
+          <div class="m"><div class="mv">13,37%</div><div class="ml">OR</div></div>
+          <div class="m"><div class="mv">2,36%</div><div class="ml">CTR</div></div>
+          <div class="m"><div class="mv">12,37%</div><div class="ml">CTOR</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMS -->
+<section class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Новый канал</div>
+      <h2>SMS-рассылка</h2>
+      <p class="lede" style="margin-top:8px;">Первый тестовый запуск канала — 30.06.2026. UTM-меток пока нет, поэтому переходы по SMS оцениваем по прокси-метрике «прямые заходы» на сайт.</p>
+    </div>
+
+    <div class="sms-stats">
+      <div class="cell">
+        <div class="n">714</div>
+        <div class="l">SMS отправлено</div>
+      </div>
+      <div class="cell">
+        <div class="n">600</div>
+        <div class="l">заказывали за последние 90 дней</div>
+      </div>
+      <div class="cell">
+        <div class="n">114</div>
+        <div class="l">были на сайте, но не заказали</div>
+      </div>
+    </div>
+
+    <div class="src-card">
+      <div class="src-head">
+        <h3>Источники переходов на сайт</h3>
+        <div class="date">30.06.2026</div>
+      </div>
+
+      <div class="src-row">
+        <div class="src-top"><span class="name">Реклама</span><span class="vals"><span class="count">0</span><span class="pct">0%</span></span></div>
+        <div class="src-track"><div class="src-fill" style="width:0%; background:#c9c2e6;"></div></div>
+      </div>
+      <div class="src-row">
+        <div class="src-top"><span class="name hl">Прямые заходы (прокси для SMS)</span><span class="vals"><span class="count">234</span><span class="pct">14%</span></span></div>
+        <div class="src-track"><div class="src-fill" style="width:14%; background:var(--red);"></div></div>
+      </div>
+      <div class="src-row">
+        <div class="src-top"><span class="name">Почтовые рассылки</span><span class="vals"><span class="count">25</span><span class="pct">1%</span></span></div>
+        <div class="src-track"><div class="src-fill" style="width:1%; background:#8a7ad1;"></div></div>
+      </div>
+      <div class="src-row">
+        <div class="src-top"><span class="name">Внутренние переходы</span><span class="vals"><span class="count">661</span><span class="pct">39%</span></span></div>
+        <div class="src-track"><div class="src-fill" style="width:39%; background:#b7dd7a;"></div></div>
+      </div>
+      <div class="src-row">
+        <div class="src-top"><span class="name">Поисковые системы</span><span class="vals"><span class="count">214</span><span class="pct">13%</span></span></div>
+        <div class="src-track"><div class="src-fill" style="width:13%; background:#e08a2c;"></div></div>
+      </div>
+      <div class="src-row">
+        <div class="src-top"><span class="name">Сторонние сайты</span><span class="vals"><span class="count">20</span><span class="pct">1%</span></span></div>
+        <div class="src-track"><div class="src-fill" style="width:1%; background:#6fae3f;"></div></div>
+      </div>
+      <div class="src-row">
+        <div class="src-top"><span class="name">Социальные сети</span><span class="vals"><span class="count">529</span><span class="pct">31%</span></span></div>
+        <div class="src-track"><div class="src-fill" style="width:31%; background:#2ba9d9;"></div></div>
+      </div>
+      <div class="src-row">
+        <div class="src-top"><span class="name">Не определено</span><span class="vals"><span class="count">0</span><span class="pct">0%</span></span></div>
+        <div class="src-track"><div class="src-fill" style="width:0%; background:#c9c2e6;"></div></div>
+      </div>
+
+      <div class="callout">
+        <span>⚠️</span>
+        <span>Без именного отправителя и UTM-меток «прямые заходы» — не чистый SMS-трафик, а лучшая доступная оценка: 234 захода (14%) из 714 отправленных SMS. <b style="color:var(--red);">Приобрести имя отправителя — критично важно:</b> сейчас SMS уходят с номера, а не с узнаваемого имени бренда, это снижает доверие получателя и не даёт точно измерить канал. Плюс нужны UTM-метки через сокращённую ссылку, чтобы уложиться в лимит символов SMS.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ВЫВОДЫ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Итоги</div>
+      <h2>Выводы по главным метрикам</h2>
+    </div>
+    <div class="find-grid">
+      <div class="find pos">
+        <div class="tag">Доход</div>
+        <p>Впервые за отслеживаемый период рассылки принесли <b>7 заказов</b> с прямой привязкой к кампаниям — 5 от акции «Неделя скидок» и 2 от рестока «MUSE» ZEBRA. Атрибуция начала работать.</p>
+      </div>
+      <div class="find warn">
+        <div class="tag">Вовлечённость</div>
+        <p>Открываемость и CTR ниже майских — <b>12,1%</b> и <b>1,82%</b> против 15% и 2,34%. Все письма июня уходили по объединённой базе целиком, без сегментации на активных и неактивных, как в мае: инфоповоды месяца (новинки, рестоки, распродажа) были общими и одинаково применимы к любому сегменту, поэтому сегментировать не было смысла.</p>
+      </div>
+      <div class="find pos">
+        <div class="tag">Качество базы</div>
+        <p>Доля отписок снизилась вдвое — <b>0,46%</b> против 0,98% в мае — при том, что объём рассылок вырос на треть. База принимает возросшую частоту нормально.</p>
+      </div>
+      <div class="find pos">
+        <div class="tag">Доставляемость</div>
+        <p>Доставляемость держится на высоком уровне — <b>99,7%</b> (22 607 из 22 667). Репутация отправителя стабильна.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ИНСАЙТЫ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Наблюдения</div>
+      <h2>Инсайты</h2>
+    </div>
+    <div class="insight">
+      <p><b>Промо с чётким дедлайном конвертит лучше рекомендательного контента.</b> «Неделя скидок» дала 5 из 7 заказов месяца и лучший CTOR (15,98%) — прямой оффер со сроком действия работает эффективнее, чем витринные подборки товаров.</p>
+    </div>
+    <div class="insight">
+      <p><b>Сегментация активной/неактивной базы, использованная в мае, в июне не применялась.</b> Причина осознанная: инфоповоды месяца (новинки, рестоки, общая распродажа) были универсальными и одинаково актуальны для любого сегмента, поэтому смысла делить базу не было. Побочный эффект — смешивание всех подписчиков в одну рассылку размывает средние OR и CTR, потому что неактивные открывают и кликают заметно реже.</p>
+    </div>
+    <div class="insight">
+      <p><b>Рестоки — рабочий триггер для конверсии.</b> Повторное появление в наличии сумки «MUSE» ZEBRA принесло 2 заказа при среднем CTR — стоит системно отслеживать поступления и оперативно оповещать базу.</p>
+    </div>
+    <div class="insight">
+      <p><b>Триггер уникальности хорошо сработал ещё в мае — стоит использовать его чаще.</b> Рассылка «Только 5 сумок в единственном экземпляре» (25.05, объединённая база) дала OR 14,67% и CTR 3,8% — лучший CTR среди всех майских кампаний по объединённой базе, с 117 уникальными кликами и CTOR 18,84%. Ограниченное количество работает как самостоятельный конверсионный триггер не хуже промо со скидкой — есть смысл закладывать его в контент-план на июль отдельной строкой.</p>
+    </div>
+    <div class="insight">
+      <p><b>Первый тест SMS-канала выглядит многообещающе.</b> Из 714 отправленных SMS около 234 (14%) — прямые заходы на сайт, что сопоставимо по вовлечённости с email. Точную оценку кликов и заказов даст только связка «имя отправителя + UTM».</p>
+    </div>
+  </div>
+</section>
+
+<!-- РЕКОМЕНДАЦИИ -->
+<section style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">План</div>
+      <h2>Рекомендации на июль</h2>
+    </div>
+    <div class="rec-list">
+      <div class="rec">
+        <div class="chk"></div>
+        <div>
+          <div class="rec-title">Вернуть сегментацию активной и неактивной базы</div>
+          <div class="rec-desc">Раздельные кампании подняли OR активного сегмента до 28,84% в мае — стоит вернуть этот подход, чтобы не размывать средние показатели.</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="chk"></div>
+        <div>
+          <div class="rec-title">Масштабировать формат «промо с дедлайном»</div>
+          <div class="rec-desc">Показал лучшую конверсию в заказы за месяц — включить в регулярный календарь рассылок.</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="chk"></div>
+        <div>
+          <div class="rec-title">Добавить в план триггер «ограниченное количество»</div>
+          <div class="rec-desc">В мае «Только 5 сумок в единственном экземпляре» дала лучший CTR по объединённой базе (3,8%) — эксклюзивность конвертит не хуже скидки, стоит регулярно её использовать.</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="chk"></div>
+        <div>
+          <div class="rec-title">Закрепить и расширить UTM-разметку</div>
+          <div class="rec-desc">Июнь показал первые атрибутированные заказы — важно не потерять эту связку и распространить её на все типы писем.</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="chk"></div>
+        <div>
+          <div class="rec-title">Продолжить тестировать SMS-канал</div>
+          <div class="rec-desc">Первый запуск (714 SMS, ~14% прямых заходов) показал потенциал канала. <b style="color:var(--red);">Приобрести имя отправителя — приоритет №1</b>, плюс добавить UTM-метки через сокращённую ссылку: это даст точное отслеживание кликов и заказов вместо оценки по прокси-метрике.</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="chk"></div>
+        <div>
+          <div class="rec-title">Оповещения о рестоках как отдельный триггер</div>
+          <div class="rec-desc">MUSE ZEBRA подтвердила спрос — сделать автоматическую рассылку на возврат товара в наличие.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">LIMERENCE DIGITAL <span>×</span> DROP THE BAG</div>
+  Отчёт подготовлен на основе данных email-платформы и Google Sheets · июнь 2026
+</footer>
+
+</body>
+</html>
